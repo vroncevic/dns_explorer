@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>dns_explorer.infrastructure.command.explore_command_executor &#8212; dns_explorer https://github.com/vroncevic/dns_explorer/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=8a5c6298"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for dns_explorer.infrastructure.command.explore_command_executor</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    explore_command_executor.py</span>
 <span class="sd">Copyright</span>
@@ -55,37 +55,36 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Defines ExploreCommandExecutor class.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.ichecker</span> <span class="kn">import</span> <span class="n">IChecker</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.reporter.ireporter</span> <span class="kn">import</span> <span class="n">IReporter</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.checker.ichecker</span><span class="w"> </span><span class="kn">import</span> <span class="n">IChecker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.reporter.ireporter</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReporter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
 
-<span class="kn">from</span> <span class="nn">dns_explorer.infrastructure.command.icommand_definition</span> <span class="kn">import</span> <span class="n">ICommandDefinition</span>
-<span class="kn">from</span> <span class="nn">dns_explorer.core.service.iservice</span> <span class="kn">import</span> <span class="n">IService</span>
-<span class="kn">from</span> <span class="nn">dns_explorer.core.model.resolved_domain</span> <span class="kn">import</span> <span class="n">ResolvedDomain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dns_explorer.infrastructure.command.icommand_definition</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICommandDefinition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dns_explorer.core.service.iservice</span><span class="w"> </span><span class="kn">import</span> <span class="n">IService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dns_explorer.core.model.resolved_domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResolvedDomain</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/dns_explorer&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.0.7&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2026, https://vroncevic.github.io/dns_explorer'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.0.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="ExploreCommandExecutor">
 <a class="viewcode-back" href="../../../../dns_explorer.infrastructure.command.explore_command_executor.html#dns_explorer.infrastructure.command.explore_command_executor.ExploreCommandExecutor">[docs]</a>
-<span class="k">class</span> <span class="nc">ExploreCommandExecutor</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExploreCommandExecutor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Command executor strategy for exploring subdomains of a domain.</span>
 
 <span class="sd">        It defines:</span>
@@ -99,24 +98,24 @@
 <span class="sd">                | execute - Executes the subcommand.</span>
 <span class="sd">                | get_definition - Returns the command definition metadata.</span>
 <span class="sd">                | __str__ - Returns the ExploreCommandExecutor as string representation.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">definition</span><span class="p">:</span> <span class="n">ICommandDefinition</span>
     <span class="n">_checker</span><span class="p">:</span> <span class="n">IChecker</span>
     <span class="n">_reporter</span><span class="p">:</span> <span class="n">IReporter</span>
     <span class="n">_verbose</span><span class="p">:</span> <span class="nb">bool</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">definition</span><span class="p">:</span> <span class="n">ICommandDefinition</span><span class="p">,</span> <span class="n">bundle</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">definition</span><span class="p">:</span> <span class="n">ICommandDefinition</span><span class="p">,</span> <span class="n">bundle</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes ExploreCommandExecutor.</span>
 
 <span class="sd">            :param definition: The command definition metadata.</span>
 <span class="sd">            :param bundle: Context bundle to use for command execution.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSValueError: If the context bundle is not provided.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">bundle</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ATSValueError</span><span class="p">(</span><span class="s1">&#39;context bundle must be provided.&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ATSValueError</span><span class="p">(</span><span class="s1">'context bundle must be provided.'</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">definition</span> <span class="o">=</span> <span class="n">definition</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_checker</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">checker</span>
@@ -125,19 +124,19 @@
 
 <div class="viewcode-block" id="ExploreCommandExecutor.execute">
 <a class="viewcode-back" href="../../../../dns_explorer.infrastructure.command.explore_command_executor.html#dns_explorer.infrastructure.command.explore_command_executor.ExploreCommandExecutor.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="n">service</span><span class="p">:</span> <span class="n">IService</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="n">service</span><span class="p">:</span> <span class="n">IService</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Executes the subcommand.</span>
 
 <span class="sd">            :param params: Subcommand parameters from CLI parser.</span>
 <span class="sd">            :param service: Command orchestrator service instance.</span>
 <span class="sd">            :return: Mapping containing the return code, stdout, and stderr.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">domain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;domain&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">))</span>
-        <span class="n">cluster</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;cluster&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">))</span>
-        <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;verbose&quot;</span><span class="p">,</span> <span class="s2">&quot;False&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span>
+<span class="sd">        '''</span>
+        <span class="n">domain</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"domain"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+        <span class="n">cluster</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">))</span>
+        <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"verbose"</span><span class="p">,</span> <span class="s2">"False"</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"true"</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">    dns_explorer::pro::dns_processor Checking dns </span><span class="si">{</span><span class="n">domain</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">    dns_explorer::pro::dns_processor Checking dns </span><span class="si">{</span><span class="n">domain</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">])</span>
 
         <span class="n">resolved_domains</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ResolvedDomain</span><span class="p">]</span> <span class="o">=</span> <span class="n">service</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">domain</span><span class="o">=</span><span class="n">domain</span><span class="p">,</span> <span class="n">cluster</span><span class="o">=</span><span class="n">cluster</span><span class="p">)</span>
 
@@ -147,31 +146,31 @@
             <span class="n">dns_reverse</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">reverse</span>
 
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;        dns_explorer::pro::dns_processor check IP </span><span class="si">{</span><span class="n">ip_address</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="sa">f</span><span class="s2">"        dns_explorer::pro::dns_processor check IP </span><span class="si">{</span><span class="n">ip_address</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="s2">&quot;        dns_explorer::pro::dns_processor&quot;</span><span class="p">])</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;        </span><span class="si">{</span><span class="n">sub_domain</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">ip_address</span><span class="si">}</span><span class="s2"> =&gt; </span><span class="si">{</span><span class="n">dns_reverse</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="s2">"        dns_explorer::pro::dns_processor"</span><span class="p">])</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reporter</span><span class="o">.</span><span class="n">success</span><span class="p">([</span><span class="sa">f</span><span class="s2">"        </span><span class="si">{</span><span class="n">sub_domain</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">ip_address</span><span class="si">}</span><span class="s2"> =&gt; </span><span class="si">{</span><span class="n">dns_reverse</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
 
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;returncode&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;stdout&quot;</span><span class="p">:</span> <span class="s2">&quot;explore done&quot;</span><span class="p">,</span> <span class="s2">&quot;stderr&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">}</span></div>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"returncode"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"stdout"</span><span class="p">:</span> <span class="s2">"explore done"</span><span class="p">,</span> <span class="s2">"stderr"</span><span class="p">:</span> <span class="s2">""</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="ExploreCommandExecutor.get_definition">
 <a class="viewcode-back" href="../../../../dns_explorer.infrastructure.command.explore_command_executor.html#dns_explorer.infrastructure.command.explore_command_executor.ExploreCommandExecutor.get_definition">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ICommandDefinition</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ICommandDefinition</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the command definition metadata.</span>
 
 <span class="sd">            :return: The command definition metadata.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">definition</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the ExploreCommandExecutor as string representation.</span>
 
 <span class="sd">            :return: The ExploreCommandExecutor as string representation.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>

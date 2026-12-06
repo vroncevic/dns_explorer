@@ -12,7 +12,7 @@ from __future__ import annotations
 import unittest
 from unittest.mock import Mock
 
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from dns_explorer.infrastructure.command.explore_command_definition import ExploreCommandDefinition
 from dns_explorer.infrastructure.command.explore_command_executor import ExploreCommandExecutor
 from dns_explorer.core.model.resolved_domain import ResolvedDomain

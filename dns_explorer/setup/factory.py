@@ -39,24 +39,14 @@ from dns_explorer.setup.keys import DNSExplorerBundleKeys
 from dns_explorer.core.service.engine import Service
 from dns_explorer.infrastructure.dns_resolver import DNSResolver
 from dns_explorer.infrastructure.cli.engine import CLI
-from dns_explorer.infrastructure.cli.setup.dependencies import CLIBundleDependencies
-from dns_explorer.infrastructure.cli.setup.registry import CLIBundleRegistry
-
-from dns_explorer.infrastructure.command.command import CommandBundle
-from dns_explorer.infrastructure.command.explore_command_definition import ExploreCommandDefinition
-from dns_explorer.infrastructure.command.explore_command_executor import ExploreCommandExecutor
-from dns_explorer.infrastructure.command.records_command_definition import RecordsCommandDefinition
-from dns_explorer.infrastructure.command.records_command_executor import RecordsCommandExecutor
-from dns_explorer.infrastructure.command.resolve_command_definition import ResolveCommandDefinition
-from dns_explorer.infrastructure.command.resolve_command_executor import ResolveCommandExecutor
-from dns_explorer.infrastructure.command.reverse_command_definition import ReverseCommandDefinition
-from dns_explorer.infrastructure.command.reverse_command_executor import ReverseCommandExecutor
+from dns_explorer.infrastructure.cli.setup.factory import CLIBundleFactory
+from dns_explorer.infrastructure.cli.setup.options import CLIBundleOptions
 
 __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2026, https://vroncevic.github.io/dns_explorer'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE'
-__version__ = '1.0.7'
+__version__ = '1.0.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -116,35 +106,11 @@ class DNSExplorerBundleFactory:
 
         service: Service = Service(dns_resolver=dns_resolver)
 
-        explore_definition = ExploreCommandDefinition()
-        explore_cmd = CommandBundle(
-            definition=explore_definition,
-            executor=ExploreCommandExecutor(explore_definition, context_bundle)
-        )
-
-        records_definition = RecordsCommandDefinition()
-        records_cmd = CommandBundle(
-            definition=records_definition,
-            executor=RecordsCommandExecutor(records_definition, context_bundle)
-        )
-
-        resolve_definition = ResolveCommandDefinition()
-        resolve_cmd = CommandBundle(
-            definition=resolve_definition,
-            executor=ResolveCommandExecutor(resolve_definition, context_bundle)
-        )
-
-        reverse_definition = ReverseCommandDefinition()
-        reverse_cmd = CommandBundle(
-            definition=reverse_definition,
-            executor=ReverseCommandExecutor(reverse_definition, context_bundle)
-        )
-
-        cli_bundle = CLIBundleRegistry.create_bundle(
-            dependencies=CLIBundleDependencies(
+        cli_bundle = CLIBundleFactory.create_bundle(
+            options=CLIBundleOptions(
                 service=service,
                 parser=base_bundle.option_manager,
-                commands=[explore_cmd, records_cmd, resolve_cmd, reverse_cmd]
+                context_bundle=context_bundle
             )
         )
 

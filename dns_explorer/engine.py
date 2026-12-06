@@ -27,7 +27,8 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from dns_explorer.setup.bundle import DNSExplorerBundle
 from dns_explorer.setup.validator import DNSExplorerBundleValidator
@@ -37,7 +38,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2026, https://vroncevic.github.io/dns_explorer'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE'
-__version__ = '1.0.7'
+__version__ = '1.0.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -94,7 +95,7 @@ class DNSExplorer(Base):
             )
 
             # Setting up logger for tool engine
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ dns_explorer: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:
@@ -127,13 +128,13 @@ class DNSExplorer(Base):
                 self._logger.write_log(INFO, '✅ dns_explorer: exiting successfully!')
                 return True
 
-            self._logger.write_log(ERROR, '❌ dns_explorer: engine not initialized!')
+            stdout.write('❌ dns_explorer: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            self._logger.write_log(ERROR, f'❌ dns_explorer: {exc}!')
+            stdout.write(f'❌ dns_explorer: {exc}!\n')
             return False
 
         except Exception as exc:
-            self._logger.write_log(ERROR, f'❌ dns_explorer unexpected exception: {exc}!')
+            stdout.write(f'❌ dns_explorer unexpected exception: {exc}!\n')
             return False
