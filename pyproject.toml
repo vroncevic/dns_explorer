@@ -1,3 +1,55 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dns_explorer"
+version = "1.0.8"
+description = "Python package for dns exploration"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "setup",
+    "python",
+    "install",
+    "dns",
+    "explore",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+    "dnspython",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/dns_explorer"
+Repository = "https://github.com/vroncevic/dns_explorer"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["dns_explorer*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+dns_explorer = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+dns_explorer = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

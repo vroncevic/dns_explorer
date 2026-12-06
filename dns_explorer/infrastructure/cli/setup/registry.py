@@ -21,9 +21,6 @@ Info
 
 from __future__ import annotations
 
-from ats_utilities.option.imanager import IOptionManager
-
-from dns_explorer.core.service.iservice import IService
 from dns_explorer.infrastructure.cli.setup.bundle import CLIBundle
 from dns_explorer.infrastructure.cli.setup.validator import CLIBundleValidator
 from dns_explorer.infrastructure.cli.setup.keys import CLIBundleKeys
@@ -34,7 +31,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2026, https://vroncevic.github.io/dns_explorer'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE'
-__version__ = '1.0.7'
+__version__ = '1.0.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'

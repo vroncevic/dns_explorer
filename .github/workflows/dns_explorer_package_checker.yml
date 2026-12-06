@@ -4,18 +4,21 @@ on:
     branches: [ master, main ]
     paths:
       - 'dns_explorer/**'
-      - 'setup.py'
+      - 'pyproject.toml'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'dns_explorer/**'
-      - 'setup.py'
+      - 'pyproject.toml'
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.12', '3.14']
+        python-version: ['3.12', '3.13', '3.14']
     steps:
     - uses: actions/checkout@v4
     - name: set up python ${{ matrix.python-version }}

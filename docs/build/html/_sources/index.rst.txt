@@ -15,7 +15,7 @@ other information that should be provided before the tool is installed.
    :target: https://github.com/vroncevic/dns_explorer/actions/workflows/dns_explorer_python_checker.yml
 
 .. |dns_explorer python package| image:: https://github.com/vroncevic/dns_explorer/actions/workflows/dns_explorer_package_checker.yml/badge.svg
-   :target: https://github.com/vroncevic/dns_explorer/actions/workflows/dns_explorer_package.yml
+   :target: https://github.com/vroncevic/dns_explorer/actions/workflows/dns_explorer_package_checker.yml
 
 .. |dns_explorer interface checker| image:: https://github.com/vroncevic/dns_explorer/actions/workflows/dns_explorer_interface_checker.yml/badge.svg
    :target: https://github.com/vroncevic/dns_explorer/actions/workflows/dns_explorer_interface_checker.yml
@@ -62,10 +62,8 @@ To install **dns_explorer** type the following
     cd dns_explorer-x.y.z/
     # python3
     wget https://bootstrap.pypa.io/get-pip.py
-    python3 get-pip.py 
-    python3 -m pip install --upgrade setuptools
-    python3 -m pip install --upgrade pip
-    python3 -m pip install --upgrade build
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
     python3 -m build --no-isolation --wheel
     pip3 install ./dist/dns_explorer-*-py3-none-any.whl
@@ -167,13 +165,13 @@ Install package
 
 .. code-block:: bash
 
-    pip3 install armpicom
+    pip3 install dns_explorer
 
 Prepare main entry point by downloading `main.py` or create your own.
 
 .. code-block:: bash
 
-    wget -O main.py https://raw.githubusercontent.com/vroncevic/armpicom/main/main.py
+    wget -O main.py https://raw.githubusercontent.com/vroncevic/dns_explorer/main/main.py
 
 Running tool for DNS exploring
 

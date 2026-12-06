@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>dns_explorer.setup.dependencies &#8212; dns_explorer https://github.com/vroncevic/dns_explorer/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../_static/documentation_options.js?v=8a5c6298"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for dns_explorer.setup.dependencies</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    dependencies.py</span>
 <span class="sd">Copyright</span>
@@ -55,42 +55,42 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    DNSExplorer bundle dependencies for the dns_explorer bundle.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">TypedDict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.base.setup.bundle</span> <span class="kn">import</span> <span class="n">BaseBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.base.setup.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseBundle</span>
 
-<span class="kn">from</span> <span class="nn">dns_explorer.core.service.iservice</span> <span class="kn">import</span> <span class="n">IService</span>
-<span class="kn">from</span> <span class="nn">dns_explorer.core.service.idns_resolver</span> <span class="kn">import</span> <span class="n">IDNSResolver</span>
-<span class="kn">from</span> <span class="nn">dns_explorer.infrastructure.cli.icli</span> <span class="kn">import</span> <span class="n">ICLI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dns_explorer.core.service.iservice</span><span class="w"> </span><span class="kn">import</span> <span class="n">IService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dns_explorer.core.service.idns_resolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">IDNSResolver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dns_explorer.infrastructure.cli.icli</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICLI</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/dns_explorer&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.0.7&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2026, https://vroncevic.github.io/dns_explorer'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/dns_explorer/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.0.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="DNSExplorerBundleDependencies">
 <a class="viewcode-back" href="../../../dns_explorer.setup.dependencies.html#dns_explorer.setup.dependencies.DNSExplorerBundleDependencies">[docs]</a>
-<span class="k">class</span> <span class="nc">DNSExplorerBundleDependencies</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DNSExplorerBundleDependencies</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        DNSExplorer bundle dependencies for the dns_explorer bundle.</span>
 
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :attributes:</span>
 <span class="sd">                | base - The base bundle with the base components.</span>
-<span class="sd">                | service - The service orchestrating the dns_explorer&#39;s execution.</span>
+<span class="sd">                | service - The service orchestrating the dns_explorer's execution.</span>
 <span class="sd">                | dns_resolver - The adapter performing DNS resolutions.</span>
 <span class="sd">                | cli - The command-line interface adapter.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">base</span><span class="p">:</span> <span class="n">BaseBundle</span>
     <span class="n">service</span><span class="p">:</span> <span class="n">IService</span>
