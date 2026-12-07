@@ -28,10 +28,10 @@ from typing import Any, List, Dict, Tuple
 sys.path.insert(0, os.path.abspath('../../'))
 
 project: str = 'dns_explorer'
-project_copyright: str = '2026, Vladimir Roncevic <elektron.ronca@gmail.com>'
+project_copyright: str = '2027, Vladimir Roncevic <elektron.ronca@gmail.com>'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '1.0.8'
-release: str = 'https://github.com/vroncevic/dns_explorer/releases'
+version: str = '1.0.9'
+release: str = '1.0.9'
 extensions: List[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode']
 templates_path: List[str] = ['_templates']
 source_suffix: str = '.rst'
