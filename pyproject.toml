@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dns_explorer"
-version = "1.0.8"
+version = "1.0.9"
 description = "Python package for dns exploration"
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "GPL-3.0-or-later"
